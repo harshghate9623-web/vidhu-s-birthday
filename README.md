@@ -1,6 +1,6 @@
 # 🎂 Happy Birthday Vidhu! — Romantic Birthday Keepsake 💕
 
-A romantic, interactive multi-page birthday website built with love for **Vidhu** by **Harsh**, inspired by the beloved [HappyBirthdayGF](https://nikitayadav19.github.io/HappyBirthdayGF/) web project.
+A romantic, interactive multi-page birthday website built with love for **Vidhu** by **Harsh**, inspired by the beloved [HappyBirthdayGF](https://harshghate9623-web.github.io/vidhu-s-birthday/) web project.
 
 ---
 
