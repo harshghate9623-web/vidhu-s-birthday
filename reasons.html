@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reasons Why I Love You 💖</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Hearts & Glow -->
+  <canvas id="hearts-canvas"></canvas>
+  <div class="ambient-glow"></div>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      Vidhu's <span>Birthday</span> 🎂
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html"><span>🏠</span> <span class="nav-text">Home</span></a></li>
+      <li><a href="cake.html"><span>🎂</span> <span class="nav-text">Cake</span></a></li>
+      <li><a href="memories.html"><span>📸</span> <span class="nav-text">Memories</span></a></li>
+      <li><a href="reasons.html" class="active"><span>💖</span> <span class="nav-text">Reasons</span></a></li>
+      <li><a href="letter.html"><span>💌</span> <span class="nav-text">Letter</span></a></li>
+    </ul>
+
+    <button id="music-toggle-btn" class="music-toggle" title="Play romantic background music">
+      <div id="sound-bars" class="sound-bars">
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+      </div>
+      <span id="music-status-text">Music • Off</span>
+    </button>
+  </nav>
+
+  <!-- Main Reasons Section -->
+  <main class="main-wrapper">
+    
+    <div class="badge">
+      <span>💖</span>
+      <span>Step 3: What Makes You So Special</span>
+      <span>✨</span>
+    </div>
+
+    <h1 class="hero-title">
+      Reasons Why You Own My Heart
+    </h1>
+
+    <p class="hero-subtitle">
+      I could write a thousand books and still not finish naming all the things I love about you. Here are eight of my favorites:
+    </p>
+
+    <!-- Reasons Cards Grid -->
+    <div class="reasons-grid" id="reasons-grid">
+      <!-- Populated dynamically from js/config.js -->
+    </div>
+
+    <!-- Interactive Heart Meter -->
+    <div style="margin-top: 2rem; background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 20px; padding: 1.5rem 2rem; text-align: center; max-width: 500px; width: 100%;">
+      <span style="font-size: 0.85rem; color: var(--primary-pink); text-transform: uppercase; letter-spacing: 1.5px; font-weight: bold; display: block; margin-bottom: 0.5rem;">
+        Total Amount of Love for Vidhu
+      </span>
+      <div style="font-size: 2rem; font-weight: bold; font-family: 'Cormorant Garamond', serif; color: #FFF; font-style: italic;">
+        ∞ Infinity & Beyond% 💕
+      </div>
+    </div>
+
+    <!-- Navigation to Next Surprise -->
+    <div class="footer-nav">
+      <a href="memories.html" class="btn-outline">
+        <span>← Back to Memories</span>
+      </a>
+      <a href="letter.html" class="btn-primary">
+        <span>Next: Open Your Birthday Letter</span>
+        <span>💌 →</span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('reasons-grid');
+      if (!grid || typeof BIRTHDAY_CONFIG === 'undefined') return;
+
+      grid.innerHTML = '';
+
+      BIRTHDAY_CONFIG.reasons.forEach((r, idx) => {
+        const card = document.createElement('div');
+        card.className = 'reason-card';
+        card.innerHTML = `
+          <div class="reason-number">${r.number}</div>
+          <div class="reason-icon">${r.icon}</div>
+          <h3 class="reason-title">${r.title}</h3>
+          <p class="reason-desc">${r.description}</p>
+        `;
+
+        card.addEventListener('click', () => {
+          if (typeof birthdayAudio !== 'undefined') {
+            birthdayAudio.playBirthdayChime();
+          }
+          card.style.transform = 'scale(1.05)';
+          setTimeout(() => { card.style.transform = ''; }, 300);
+        });
+
+        grid.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>

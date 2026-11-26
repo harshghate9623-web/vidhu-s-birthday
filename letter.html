@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Birthday Letter For Vidhu 💌</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Hearts & Glow -->
+  <canvas id="hearts-canvas"></canvas>
+  <div class="ambient-glow"></div>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      Vidhu's <span>Birthday</span> 🎂
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html"><span>🏠</span> <span class="nav-text">Home</span></a></li>
+      <li><a href="cake.html"><span>🎂</span> <span class="nav-text">Cake</span></a></li>
+      <li><a href="memories.html"><span>📸</span> <span class="nav-text">Memories</span></a></li>
+      <li><a href="reasons.html"><span>💖</span> <span class="nav-text">Reasons</span></a></li>
+      <li><a href="letter.html" class="active"><span>💌</span> <span class="nav-text">Letter</span></a></li>
+    </ul>
+
+    <button id="music-toggle-btn" class="music-toggle" title="Play romantic background music">
+      <div id="sound-bars" class="sound-bars">
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+      </div>
+      <span id="music-status-text">Music • Off</span>
+    </button>
+  </nav>
+
+  <!-- Main Letter Section -->
+  <main class="main-wrapper">
+    
+    <div class="badge">
+      <span>💌</span>
+      <span>Final Step: Sealed With Love</span>
+      <span>✨</span>
+    </div>
+
+    <h1 class="hero-title">
+      A Special Letter For You
+    </h1>
+
+    <p class="hero-subtitle" id="letter-instruction">
+      Tap the wax seal to unfold and read your birthday letter, my love.
+    </p>
+
+    <!-- 3D Wax-Sealed Envelope -->
+    <div class="envelope-container" id="envelope-container">
+      <div class="envelope" id="envelope">
+        
+        <!-- Triangular Top Flap -->
+        <div class="envelope-top-flap"></div>
+
+        <!-- Terracotta-Rose Wax Seal -->
+        <div class="wax-seal-btn" id="wax-seal-btn" title="Tap to open the letter">
+          ❤️
+        </div>
+
+        <!-- Envelope Front Print -->
+        <div style="position: absolute; bottom: 25px; left: 0; right: 0; text-align: center; color: #2D112B;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-style: italic; font-weight: 600;" id="envelope-prompt">
+            A Birthday Letter For Vidhu 💌
+          </div>
+          <div style="font-size: 0.8rem; color: #B76E79; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;">
+            [ Tap The Heart Seal To Open ]
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Unfolded Stationery Love Letter (Revealed on Open) -->
+    <div id="unfolded-letter" style="display: none; width: 100%; max-width: 680px; margin-top: 1rem; animation: fadeInLetter 0.8s ease-out forwards;">
+      <div class="letter-stationery">
+        
+        <span class="letter-date" id="letter-date">
+          November 26 • Written With All My Love
+        </span>
+
+        <h2 class="letter-heading" id="letter-salutation">
+          My Dearest Vidhu,
+        </h2>
+
+        <div class="letter-body" id="letter-body">
+          <!-- Injected dynamically from js/config.js -->
+        </div>
+
+        <div class="letter-signoff">
+          <span class="valediction" id="letter-signoff">Forever & always yours,</span>
+          <span class="signature" id="letter-signature">Harsh 💕</span>
+        </div>
+
+      </div>
+
+      <!-- Celebration Action Button -->
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <button id="confetti-btn" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+          <span>Celebrate With Confetti! 🎉</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Back to Start -->
+    <div class="footer-nav">
+      <a href="reasons.html" class="btn-outline">
+        <span>← Back to Reasons</span>
+      </a>
+      <a href="index.html" class="btn-primary">
+        <span>Back to Home 🏠</span>
+      </a>
+    </div>
+
+  </main>
+
+  <style>
+    @keyframes fadeInLetter {
+      from { opacity: 0; transform: translateY(30px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cake.js"></script> <!-- Gives access to launchCelebrationConfetti() -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const envelope = document.getElementById('envelope');
+      const waxSeal = document.getElementById('wax-seal-btn');
+      const unfoldedLetter = document.getElementById('unfolded-letter');
+      const envelopeContainer = document.getElementById('envelope-container');
+      const letterInstruction = document.getElementById('letter-instruction');
+      const confettiBtn = document.getElementById('confetti-btn');
+
+      // Populate config content
+      if (typeof BIRTHDAY_CONFIG !== 'undefined') {
+        const promptEl = document.getElementById('envelope-prompt');
+        const salutationEl = document.getElementById('letter-salutation');
+        const dateEl = document.getElementById('letter-date');
+        const bodyEl = document.getElementById('letter-body');
+        const signoffEl = document.getElementById('letter-signoff');
+        const signatureEl = document.getElementById('letter-signature');
+
+        if (promptEl) promptEl.textContent = BIRTHDAY_CONFIG.letter.envelopePrompt.replace('Vidhu', BIRTHDAY_CONFIG.herName);
+        if (salutationEl) salutationEl.textContent = BIRTHDAY_CONFIG.letter.salutation.replace('Vidhu', BIRTHDAY_CONFIG.herName);
+        if (dateEl) dateEl.textContent = BIRTHDAY_CONFIG.letter.date;
+        if (signoffEl) signoffEl.textContent = BIRTHDAY_CONFIG.letter.signoff;
+        if (signatureEl) signatureEl.textContent = BIRTHDAY_CONFIG.letter.signatureName;
+
+        if (bodyEl) {
+          bodyEl.innerHTML = '';
+          BIRTHDAY_CONFIG.letter.paragraphs.forEach(para => {
+            const p = document.createElement('p');
+            p.textContent = para.replace(/Vidhu/g, BIRTHDAY_CONFIG.herName);
+            bodyEl.appendChild(p);
+          });
+        }
+      }
+
+      // Envelope opening handler
+      function openEnvelope() {
+        envelope.classList.add('opened');
+        if (typeof birthdayAudio !== 'undefined') {
+          birthdayAudio.playBirthdayChime();
+        }
+
+        setTimeout(() => {
+          envelopeContainer.style.display = 'none';
+          unfoldedLetter.style.display = 'block';
+          if (letterInstruction) letterInstruction.textContent = 'Happy Birthday to my whole world 💕';
+          launchCelebrationConfetti();
+        }, 750);
+      }
+
+      if (waxSeal) waxSeal.addEventListener('click', openEnvelope);
+      if (envelope) envelope.addEventListener('click', openEnvelope);
+
+      if (confettiBtn) {
+        confettiBtn.addEventListener('click', () => {
+          launchCelebrationConfetti();
+          launchFloatingBalloons();
+          if (typeof birthdayAudio !== 'undefined') {
+            birthdayAudio.playBirthdayChime();
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

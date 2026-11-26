@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make a Wish & Cut The Cake! 🎂</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Hearts & Glow -->
+  <canvas id="hearts-canvas"></canvas>
+  <div class="ambient-glow"></div>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      Vidhu's <span>Birthday</span> 🎂
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html"><span>🏠</span> <span class="nav-text">Home</span></a></li>
+      <li><a href="cake.html" class="active"><span>🎂</span> <span class="nav-text">Cake</span></a></li>
+      <li><a href="memories.html"><span>📸</span> <span class="nav-text">Memories</span></a></li>
+      <li><a href="reasons.html"><span>💖</span> <span class="nav-text">Reasons</span></a></li>
+      <li><a href="letter.html"><span>💌</span> <span class="nav-text">Letter</span></a></li>
+    </ul>
+
+    <button id="music-toggle-btn" class="music-toggle" title="Play romantic background music">
+      <div id="sound-bars" class="sound-bars">
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+      </div>
+      <span id="music-status-text">Music • Off</span>
+    </button>
+  </nav>
+
+  <!-- Main Cake Section -->
+  <main class="main-wrapper">
+    
+    <div class="badge">
+      <span>🎂</span>
+      <span>Step 1: The Birthday Ritual</span>
+      <span>✨</span>
+    </div>
+
+    <h1 class="hero-title" id="cake-title">
+      Make a Birthday Wish, Vidhu! 🎂
+    </h1>
+
+    <p class="hero-subtitle" id="cake-subtitle">
+      Blow out the candles, cut your cake, and make a secret wish!
+    </p>
+
+    <!-- Interactive Instruction Pill -->
+    <div id="cake-instruction" style="background: rgba(255, 133, 161, 0.15); border: 1px dashed var(--primary-pink); padding: 0.6rem 1.6rem; border-radius: 30px; font-size: 0.95rem; color: var(--soft-blush); margin-bottom: 1.5rem; transition: all 0.3s ease;">
+      Tap the candles to blow them out 🕯️
+    </div>
+
+    <!-- Interactive Cake Stage -->
+    <div class="cake-stage" id="cake-stage" title="Click to interact with the cake">
+      
+      <!-- The Plate -->
+      <div class="cake-plate"></div>
+
+      <!-- Bottom Cake Tier (Strawberry Layer) -->
+      <div class="cake-tier-bottom">
+        <div class="frosting-drips"></div>
+      </div>
+
+      <!-- Top Cake Tier (Vanilla Cream Layer) -->
+      <div class="cake-tier-top">
+        <div class="frosting-drips"></div>
+      </div>
+
+      <!-- Cut Crevice/Opening in the Cake -->
+      <div class="cake-cut-crevice" id="cake-cut-crevice"></div>
+
+      <!-- The Sliced Cake Wedge (Slides out when cut!) -->
+      <div class="cake-slice-wedge" id="cake-slice-wedge">
+        <div class="slice-frosting"></div>
+        <div class="slice-sponge-top"></div>
+        <div class="slice-filling"></div>
+        <div class="slice-sponge-bottom"></div>
+        <div class="slice-strawberry">🍓</div>
+      </div>
+
+      <!-- Lit Birthday Candles with Flickering Flames -->
+      <div class="candles-group" id="candles-group">
+        <div class="candle">
+          <div class="wick"></div>
+          <div class="flame"></div>
+        </div>
+        <div class="candle">
+          <div class="wick"></div>
+          <div class="flame"></div>
+        </div>
+        <div class="candle">
+          <div class="wick"></div>
+          <div class="flame"></div>
+        </div>
+      </div>
+
+      <!-- Animated Cake Knife -->
+      <div class="cake-knife" id="cake-knife" title="Tap to slice the cake!">
+        🔪
+      </div>
+
+    </div>
+
+    <!-- Navigation to Next Surprise -->
+    <div class="footer-nav">
+      <a href="index.html" class="btn-outline">
+        <span>← Back Home</span>
+      </a>
+      <a href="memories.html" class="btn-primary">
+        <span>Next: Walk Down Our Memory Lane</span>
+        <span>📸 →</span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Birthday Celebration Modal (Triggers when cake is sliced) -->
+  <div id="wish-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-all duration-500" style="position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; background: rgba(18, 5, 18, 0.85); backdrop-filter: blur(10px);">
+    <div style="background: radial-gradient(circle, #2E0F2B 0%, #1A0719 100%); border: 1px solid var(--primary-pink); border-radius: 20px; padding: 2.5rem; max-width: 500px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(255, 133, 161, 0.35);">
+      <div style="font-size: 3.5rem; margin-bottom: 1rem;">🎉✨🎂</div>
+      <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-style: italic; color: #FFF; margin-bottom: 0.8rem;">
+        Wish Granted, My Love!
+      </h2>
+      <p id="modal-wish-text" style="font-size: 1.05rem; color: var(--soft-blush); line-height: 1.7; margin-bottom: 2rem; font-weight: 300;">
+        May all your dreams come true this year, Vidhu! You deserve every ounce of joy and love in this world.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center;">
+        <button onclick="document.getElementById('wish-modal').style.display='none'" class="btn-outline">
+          Close & Stay Here
+        </button>
+        <a href="memories.html" class="btn-primary">
+          See Our Memories 📸 →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cake.js"></script>
+</body>
+</html>

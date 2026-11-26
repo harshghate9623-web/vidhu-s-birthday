@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Vidhu! 🎂💖</title>
+  
+  <!-- Romantic Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Floating Hearts Background Canvas -->
+  <canvas id="hearts-canvas"></canvas>
+
+  <!-- Ambient Light Follower -->
+  <div class="ambient-glow"></div>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      Vidhu's <span>Birthday</span> 🎂
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active"><span>🏠</span> <span class="nav-text">Home</span></a></li>
+      <li><a href="cake.html"><span>🎂</span> <span class="nav-text">Cake</span></a></li>
+      <li><a href="memories.html"><span>📸</span> <span class="nav-text">Memories</span></a></li>
+      <li><a href="reasons.html"><span>💖</span> <span class="nav-text">Reasons</span></a></li>
+      <li><a href="letter.html"><span>💌</span> <span class="nav-text">Letter</span></a></li>
+    </ul>
+
+    <!-- Soft Background Music Toggle -->
+    <button id="music-toggle-btn" class="music-toggle" title="Play romantic background music">
+      <div id="sound-bars" class="sound-bars">
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+      </div>
+      <span id="music-status-text">Music • Off</span>
+    </button>
+  </nav>
+
+  <!-- Main Hero Section -->
+  <main class="main-wrapper">
+    
+    <!-- Romantic Birthday Badge -->
+    <div class="badge" id="hero-badge">
+      <span>✨</span>
+      <span id="badge-text">Special Birthday Surprise Just For You</span>
+      <span>✨</span>
+    </div>
+
+    <!-- Main Birthday Headline -->
+    <h1 class="hero-title" id="main-heading">
+      Happy Birthday, Vidhu!
+    </h1>
+
+    <!-- Sweet Subtitle -->
+    <p class="hero-subtitle" id="sub-heading">
+      To the most beautiful girl in my entire universe 💖
+    </p>
+
+    <!-- Interactive Typewriter Greetings -->
+    <div class="typewriter-box">
+      <span id="typewriter" class="typewriter-text"></span>
+      <span class="typewriter-cursor"></span>
+    </div>
+
+    <!-- INITIAL WINDOW: Centerpiece Birthday Storybook Illustration -->
+    <div class="hero-art-window" id="hero-art-window">
+      <!-- Framed Artwork -->
+      <div class="hero-image-frame">
+        <img src="images/hero-illustration.png" alt="Happy Birthday Vidhu" class="hero-art-img" onerror="this.src='Gemini_Generated_Image_z57y6jz57y6jz57y.png'" />
+        <div class="hero-window-overlay"></div>
+      </div>
+
+      <!-- Window Caption & Primary Action Button -->
+      <div class="hero-window-footer">
+        <div class="hero-window-caption">
+          "The candles are lit, the wish is waiting..." ✨
+        </div>
+        <a href="cake.html" id="cta-btn" class="btn-primary" style="font-size: 1.1rem; padding: 1rem 2.6rem; box-shadow: 0 10px 30px rgba(255, 133, 161, 0.45);">
+          <span>Let's Cut The Cake!</span>
+          <span style="font-size: 1.25rem;">🎂 →</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Heartfelt Introduction Card -->
+    <div style="background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 18px; padding: 1.8rem 2.2rem; max-width: 720px; text-align: center; margin-bottom: 2.5rem; backdrop-filter: blur(12px); box-shadow: 0 15px 35px rgba(0,0,0,0.4);">
+      <p id="intro-note" style="font-size: 1.05rem; color: rgba(255, 251, 247, 0.9); line-height: 1.8; font-weight: 300;">
+        Every day with you is a gift, but today is the most special because it's the day the world was blessed with you. I created this little corner of the internet just to celebrate your birthday and show you how much you mean to me.
+      </p>
+    </div>
+
+    <!-- 4 Surprise Chapter Cards -->
+    <div style="width: 100%; max-width: 900px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem;">
+      
+      <a href="cake.html" style="text-decoration: none; background: rgba(35, 14, 32, 0.5); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1.4rem; text-align: center; color: #fff; transition: all 0.3s ease; display: block;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='#FF85A1';" onmouseout="this.style.transform='none'; this.style.borderColor='var(--glass-border)';">
+        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🎂</div>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; font-weight: 600;">1. The Cake</div>
+        <div style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 0.3rem;">Blow candles & make a secret wish</div>
+      </a>
+
+      <a href="memories.html" style="text-decoration: none; background: rgba(35, 14, 32, 0.5); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1.4rem; text-align: center; color: #fff; transition: all 0.3s ease; display: block;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='#FF85A1';" onmouseout="this.style.transform='none'; this.style.borderColor='var(--glass-border)';">
+        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">📸</div>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; font-weight: 600;">2. Memories</div>
+        <div style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 0.3rem;">Polaroids of our sweetest moments</div>
+      </a>
+
+      <a href="reasons.html" style="text-decoration: none; background: rgba(35, 14, 32, 0.5); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1.4rem; text-align: center; color: #fff; transition: all 0.3s ease; display: block;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='#FF85A1';" onmouseout="this.style.transform='none'; this.style.borderColor='var(--glass-border)';">
+        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">💖</div>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; font-weight: 600;">3. Reasons</div>
+        <div style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 0.3rem;">Why you own my heart</div>
+      </a>
+
+      <a href="letter.html" style="text-decoration: none; background: rgba(35, 14, 32, 0.5); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1.4rem; text-align: center; color: #fff; transition: all 0.3s ease; display: block;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='#FF85A1';" onmouseout="this.style.transform='none'; this.style.borderColor='var(--glass-border)';">
+        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">💌</div>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; font-weight: 600;">4. Love Letter</div>
+        <div style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 0.3rem;">A sealed letter just for you</div>
+      </a>
+
+    </div>
+
+    <!-- Sweet Footer -->
+    <footer style="margin-top: 4rem; text-align: center; font-size: 0.85rem; color: rgba(255, 251, 247, 0.5);">
+      Crafted with all my heart by Harsh for Vidhu • Happy Birthday My Love 💕
+    </footer>
+
+  </main>
+
+  <!-- Configuration & Core Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load configuration content
+      if (typeof BIRTHDAY_CONFIG !== 'undefined') {
+        document.title = `Happy Birthday ${BIRTHDAY_CONFIG.herName}! 🎂💖`;
+        const heading = document.getElementById('main-heading');
+        const subHeading = document.getElementById('sub-heading');
+        const intro = document.getElementById('intro-note');
+        const badge = document.getElementById('badge-text');
+        const cta = document.getElementById('cta-btn');
+
+        if (heading) heading.textContent = `Happy Birthday, ${BIRTHDAY_CONFIG.herName}!`;
+        if (subHeading) subHeading.textContent = BIRTHDAY_CONFIG.welcome.subHeading;
+        if (intro) intro.textContent = BIRTHDAY_CONFIG.welcome.introNote;
+        if (badge) badge.textContent = BIRTHDAY_CONFIG.welcome.badge;
+        if (cta) cta.querySelector('span').textContent = BIRTHDAY_CONFIG.welcome.buttonText;
+
+        // Initialize Typewriter
+        initTypewriter(BIRTHDAY_CONFIG.welcome.typewriterMessages, 'typewriter');
+      }
+    });
+  </script>
+</body>
+</html>

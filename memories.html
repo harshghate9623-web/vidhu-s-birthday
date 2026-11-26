@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Memories Together 📸</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Hearts & Glow -->
+  <canvas id="hearts-canvas"></canvas>
+  <div class="ambient-glow"></div>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      Vidhu's <span>Birthday</span> 🎂
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html"><span>🏠</span> <span class="nav-text">Home</span></a></li>
+      <li><a href="cake.html"><span>🎂</span> <span class="nav-text">Cake</span></a></li>
+      <li><a href="memories.html" class="active"><span>📸</span> <span class="nav-text">Memories</span></a></li>
+      <li><a href="reasons.html"><span>💖</span> <span class="nav-text">Reasons</span></a></li>
+      <li><a href="letter.html"><span>💌</span> <span class="nav-text">Letter</span></a></li>
+    </ul>
+
+    <button id="music-toggle-btn" class="music-toggle" title="Play romantic background music">
+      <div id="sound-bars" class="sound-bars">
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+      </div>
+      <span id="music-status-text">Music • Off</span>
+    </button>
+  </nav>
+
+  <!-- Main Gallery Section -->
+  <main class="main-wrapper">
+    
+    <div class="badge">
+      <span>📸</span>
+      <span>Step 2: A Walk Down Memory Lane</span>
+      <span>✨</span>
+    </div>
+
+    <h1 class="hero-title">
+      Moments Suspended In Time
+    </h1>
+
+    <p class="hero-subtitle">
+      Every single memory with you is my favorite. Move your mouse to see the 3D depth, and tap any Polaroid to read the secret note on the back!
+    </p>
+
+    <!-- Polaroid Gallery Grid (Injected from js/config.js via js/gallery.js) -->
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- Polaroids render here dynamically -->
+    </div>
+
+    <!-- Navigation to Next Surprise -->
+    <div class="footer-nav">
+      <a href="cake.html" class="btn-outline">
+        <span>← Back to Cake</span>
+      </a>
+      <a href="reasons.html" class="btn-primary">
+        <span>Next: Reasons Why I Love You</span>
+        <span>💖 →</span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>
