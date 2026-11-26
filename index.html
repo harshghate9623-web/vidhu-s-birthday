@@ -81,6 +81,30 @@
         <div class="hero-window-caption">
           "The candles are lit, the wish is waiting..." ✨
         </div>
+
+        <!-- Live Time Passed Since Her Birth (Nov 28, 2004) -->
+        <div class="life-timer-wrapper" aria-label="Time elapsed since November 28, 2004">
+          <div class="life-timer-label">✨ Making the world brighter since Nov 28, 2004 ✨</div>
+          <div class="life-timer-grid">
+            <div class="timer-box">
+              <div class="timer-val" id="timer-days">0</div>
+              <div class="timer-unit">Days</div>
+            </div>
+            <div class="timer-box">
+              <div class="timer-val" id="timer-hours">00</div>
+              <div class="timer-unit">Hours</div>
+            </div>
+            <div class="timer-box">
+              <div class="timer-val" id="timer-minutes">00</div>
+              <div class="timer-unit">Minutes</div>
+            </div>
+            <div class="timer-box">
+              <div class="timer-val" id="timer-seconds">00</div>
+              <div class="timer-unit">Seconds</div>
+            </div>
+          </div>
+        </div>
+
         <a href="cake.html" id="cta-btn" class="btn-primary" style="font-size: 1.1rem; padding: 1rem 2.6rem; box-shadow: 0 10px 30px rgba(255, 133, 161, 0.45);">
           <span>Let's Cut The Cake!</span>
           <span style="font-size: 1.25rem;">🎂 →</span>
@@ -145,7 +169,9 @@
         const badge = document.getElementById('badge-text');
         const cta = document.getElementById('cta-btn');
 
-        if (heading) heading.textContent = `Happy Birthday, ${BIRTHDAY_CONFIG.herName}!`;
+        if (heading) {
+          heading.textContent = BIRTHDAY_CONFIG.welcome.mainHeading || `Happy Birthday, ${BIRTHDAY_CONFIG.herName}!`;
+        }
         if (subHeading) subHeading.textContent = BIRTHDAY_CONFIG.welcome.subHeading;
         if (intro) intro.textContent = BIRTHDAY_CONFIG.welcome.introNote;
         if (badge) badge.textContent = BIRTHDAY_CONFIG.welcome.badge;
@@ -154,6 +180,36 @@
         // Initialize Typewriter
         initTypewriter(BIRTHDAY_CONFIG.welcome.typewriterMessages, 'typewriter');
       }
+
+      // Live Elapsed Time Counter Since Birthdate (Nov 28, 2004)
+      const birthDateStr = (typeof BIRTHDAY_CONFIG !== 'undefined' && BIRTHDAY_CONFIG.birthDateISO)
+        ? BIRTHDAY_CONFIG.birthDateISO
+        : '2004-11-28T00:00:00';
+      const birthTime = new Date(birthDateStr).getTime();
+
+      const daysEl = document.getElementById('timer-days');
+      const hoursEl = document.getElementById('timer-hours');
+      const minutesEl = document.getElementById('timer-minutes');
+      const secondsEl = document.getElementById('timer-seconds');
+
+      function updateLifeTimer() {
+        const now = Date.now();
+        const diff = Math.max(0, now - birthTime);
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        if (daysEl) daysEl.textContent = days.toLocaleString();
+        if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+        if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+        if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateLifeTimer();
+      setInterval(updateLifeTimer, 1000);
     });
   </script>
 </body>

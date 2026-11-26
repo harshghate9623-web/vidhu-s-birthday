@@ -993,6 +993,142 @@ body {
   flex-wrap: wrap;
 }
 
+/* ===================================================================
+ * ⏳ LIVE BIRTHDAY ELAPSED TIMER (index.html)
+ * =================================================================== */
+.life-timer-wrapper {
+  width: 100%;
+  max-width: 560px;
+  margin: 0.25rem auto 0.6rem auto;
+  text-align: center;
+}
+
+.life-timer-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--champagne-gold);
+  margin-bottom: 0.7rem;
+  font-weight: 600;
+}
+
+.life-timer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+}
+
+.timer-box {
+  background: rgba(23, 7, 22, 0.72);
+  border: 1px solid rgba(255, 133, 161, 0.35);
+  border-radius: 14px;
+  padding: 0.75rem 0.4rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 0 12px rgba(255, 133, 161, 0.08);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.timer-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-pink);
+}
+
+.timer-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #FFF;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px rgba(255, 133, 161, 0.45);
+}
+
+.timer-unit {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--soft-blush);
+  opacity: 0.85;
+  margin-top: 0.2rem;
+}
+
+/* ===================================================================
+ * 🎉 HAPPY 22ND BIRTHDAY CAKE-CUT POP-OUT (5-SEC ANIMATION)
+ * =================================================================== */
+.birthday-popout-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  padding: 1.5rem;
+}
+
+.birthday-popout-overlay.active {
+  display: flex;
+}
+
+.birthday-popout-card {
+  background: radial-gradient(circle at center, rgba(58, 17, 54, 0.96) 0%, rgba(23, 7, 22, 0.95) 100%);
+  border: 2px solid var(--champagne-gold);
+  border-radius: 28px;
+  padding: 2.2rem 3rem;
+  text-align: center;
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.7),
+    0 0 50px rgba(255, 133, 161, 0.55),
+    inset 0 0 25px rgba(229, 195, 146, 0.2);
+  animation: popoutCelebration 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.birthday-popout-emoji {
+  font-size: 3.2rem;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.birthday-popout-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #FFFDF9 15%, #FFD166 50%, #FF85A1 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 15px rgba(255, 133, 161, 0.45));
+}
+
+.birthday-popout-sub {
+  font-family: 'Sacramento', cursive;
+  font-size: 2.1rem;
+  color: var(--soft-blush);
+  margin-top: 0.5rem;
+}
+
+@keyframes popoutCelebration {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(30px);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1.07) translateY(0);
+  }
+  20% {
+    transform: scale(1) translateY(0);
+  }
+  84% {
+    opacity: 1;
+    transform: scale(1.02) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92) translateY(-18px);
+  }
+}
+
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
   .navbar {
@@ -1026,5 +1162,17 @@ body {
   }
   .letter-stationery {
     padding: 2rem 1.5rem;
+  }
+  .life-timer-grid {
+    gap: 0.45rem;
+  }
+  .timer-val {
+    font-size: 1.35rem;
+  }
+  .birthday-popout-card {
+    padding: 1.8rem 1.4rem;
+  }
+  .birthday-popout-title {
+    font-size: 2.3rem;
   }
 }

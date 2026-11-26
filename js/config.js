@@ -12,13 +12,15 @@ const BIRTHDAY_CONFIG = {
   herName: "Vidhu",
   hisName: "Harsh",
   nickname: "My Love", // e.g. "Babu", "Princess", "My Heart"
-  birthdayDate: "November 26", // Change to her actual birthday date
+  birthdayDate: "November 28", // Change to her actual birthday date
+  birthDateISO: "2004-11-28T00:00:00", // Used for the live elapsed timer (Days, Hours, Mins, Secs)
+  birthdayGreetingPopout: "Happy 22nd Birthday!", // Shown when the cake is cut
   relationshipSince: "2022",
 
   // 2. Welcome Page (index.html) Greetings
   welcome: {
     badge: "Special Birthday Surprise Just For You",
-    mainHeading: "Happy Birthday, Vidhu!",
+    mainHeading: "Happy 22nd Birthday, Vidhu!",
     subHeading: "To the most beautiful girl in my entire universe 💖",
     typewriterMessages: [
       "Another year of your beautiful smile...",
@@ -156,7 +158,7 @@ const BIRTHDAY_CONFIG = {
     waxSealEmblem: "❤️",
     envelopePrompt: "A Birthday Letter For Vidhu 💌",
     salutation: "My Dearest Vidhu aka Gotlya,",
-    date: "November 26 • Written With All My Love",
+    date: "November 28 • Written With All My Love",
     paragraphs: [
       "Happy, happy birthday, my love!",
       "I was thinking about what to give you on your birthday, and while gifts and flowers are sweet, I wanted to create something permanent that you can revisit whenever you want—a little digital monument to celebrate you.",

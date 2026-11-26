@@ -13,7 +13,8 @@ class BirthdayAudioSynthesizer {
     this.isPlaying = false;
     this.masterGain = null;
     this.timer = null;
-    this.step = 0;
+    const savedStep = parseInt(sessionStorage.getItem('birthday_music_step') || '0', 10);
+    this.step = Number.isNaN(savedStep) ? 0 : savedStep;
 
     // Romantic acoustic chord progression (Hz)
     this.chords = [
@@ -64,8 +65,10 @@ class BirthdayAudioSynthesizer {
 
   playArpeggio() {
     if (!this.isPlaying) return;
+    clearTimeout(this.timer);
     const chord = this.chords[this.step % this.chords.length];
     this.step++;
+    sessionStorage.setItem('birthday_music_step', String(this.step));
 
     chord.forEach((freq, i) => {
       this.playNote(freq, i * 0.4, 4.0);
@@ -77,8 +80,8 @@ class BirthdayAudioSynthesizer {
   }
 
   playBirthdayChime() {
-    if (!this.ctx) this.init();
-    if (this.ctx.state === 'suspended') this.ctx.resume();
+    this.init();
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
 
     // Sweet celebration chime
     const notes = [523.25, 587.33, 659.25, 783.99, 1046.50];
@@ -102,22 +105,40 @@ class BirthdayAudioSynthesizer {
     });
   }
 
-  toggle() {
+  start() {
     this.init();
+    const now = this.ctx.currentTime;
+    this.masterGain.gain.cancelScheduledValues(now);
+    this.masterGain.gain.setValueAtTime(0.35, now);
+
     if (this.ctx.state === 'suspended') {
-      this.ctx.resume();
+      this.ctx.resume().catch(() => {});
     }
 
     if (!this.isPlaying) {
       this.isPlaying = true;
       this.playArpeggio();
-      sessionStorage.setItem('birthday_music_on', 'true');
+    }
+    sessionStorage.setItem('birthday_music_on', 'true');
+  }
+
+  stop() {
+    this.isPlaying = false;
+    clearTimeout(this.timer);
+    if (this.ctx && this.masterGain) {
+      const now = this.ctx.currentTime;
+      this.masterGain.gain.cancelScheduledValues(now);
+      this.masterGain.gain.setTargetAtTime(0.0001, now, 0.15);
+    }
+    sessionStorage.setItem('birthday_music_on', 'false');
+  }
+
+  toggle() {
+    if (!this.isPlaying) {
+      this.start();
       return true;
     } else {
-      this.isPlaying = false;
-      clearTimeout(this.timer);
-      this.masterGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.2);
-      sessionStorage.setItem('birthday_music_on', 'false');
+      this.stop();
       return false;
     }
   }
@@ -125,28 +146,49 @@ class BirthdayAudioSynthesizer {
 
 const birthdayAudio = new BirthdayAudioSynthesizer();
 
-// Wire up Music Toggle Button
-document.addEventListener('DOMContentLoaded', () => {
-  const musicToggle = document.getElementById('music-toggle-btn');
+function updateMusicUI(active) {
   const soundBars = document.getElementById('sound-bars');
   const musicText = document.getElementById('music-status-text');
+  if (active) {
+    if (soundBars) soundBars.classList.add('music-playing');
+    if (musicText) musicText.textContent = 'Music • On';
+  } else {
+    if (soundBars) soundBars.classList.remove('music-playing');
+    if (musicText) musicText.textContent = 'Music • Off';
+  }
+}
+
+// Wire up Music Toggle Button & Auto-Resume Across Page Loads
+document.addEventListener('DOMContentLoaded', () => {
+  const musicToggle = document.getElementById('music-toggle-btn');
 
   if (musicToggle) {
     musicToggle.addEventListener('click', () => {
       const active = birthdayAudio.toggle();
-      if (active) {
-        if (soundBars) soundBars.classList.add('music-playing');
-        if (musicText) musicText.textContent = 'Music • On';
-      } else {
-        if (soundBars) soundBars.classList.remove('music-playing');
-        if (musicText) musicText.textContent = 'Music • Off';
-      }
+      updateMusicUI(active);
     });
+  }
 
-    // Check if user previously had music on
-    if (sessionStorage.getItem('birthday_music_on') === 'true') {
-      // Browsers require a user click before playing audio, so keep state ready
-      musicToggle.title = 'Click to resume birthday music';
+  // Resume music automatically if it was ON before navigating
+  if (sessionStorage.getItem('birthday_music_on') === 'true') {
+    birthdayAudio.start();
+    updateMusicUI(true);
+
+    // If browser suspended AudioContext on fresh load, unlock on first gesture
+    if (birthdayAudio.ctx && birthdayAudio.ctx.state === 'suspended') {
+      const unlockAudio = () => {
+        if (sessionStorage.getItem('birthday_music_on') === 'true' && birthdayAudio.ctx) {
+          birthdayAudio.ctx.resume().then(() => {
+            if (!birthdayAudio.isPlaying) {
+              birthdayAudio.start();
+            }
+          }).catch(() => {});
+        }
+        window.removeEventListener('pointerdown', unlockAudio);
+        window.removeEventListener('keydown', unlockAudio);
+      };
+      window.addEventListener('pointerdown', unlockAudio, { once: true });
+      window.addEventListener('keydown', unlockAudio, { once: true });
     }
   }
 });

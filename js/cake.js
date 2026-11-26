@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const cakeInstruction = document.getElementById('cake-instruction');
   const wishModal = document.getElementById('wish-modal');
   const modalWishText = document.getElementById('modal-wish-text');
+  const birthdayPopout = document.getElementById('birthday-popout');
+  const popoutTitle = document.getElementById('popout-title');
+  const popoutSub = document.getElementById('popout-sub');
 
   let candlesBlown = false;
   let cakeCut = false;
@@ -22,6 +25,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (subTitleEl) subTitleEl.textContent = BIRTHDAY_CONFIG.cake.subTitle;
     if (cakeInstruction) cakeInstruction.textContent = BIRTHDAY_CONFIG.cake.candleInstruction;
     if (modalWishText) modalWishText.textContent = BIRTHDAY_CONFIG.cake.wishMadeText;
+    if (popoutTitle && BIRTHDAY_CONFIG.birthdayGreetingPopout) {
+      popoutTitle.textContent = BIRTHDAY_CONFIG.birthdayGreetingPopout;
+    }
+    if (popoutSub) {
+      popoutSub.textContent = `To my dearest ${BIRTHDAY_CONFIG.herName} 💖`;
+    }
   }
 
   // 1. Blow Out Candles Action
@@ -74,17 +83,27 @@ document.addEventListener('DOMContentLoaded', () => {
       birthdayAudio.playBirthdayChime();
     }
 
-    // Launch Confetti & Balloon Burst
-    launchCelebrationConfetti();
+    // Launch 5-Second Confetti & Balloon Celebration + Happy 22nd Birthday Pop-Out
+    launchCelebrationConfetti(5000);
     launchFloatingBalloons();
 
-    // Show Birthday Wish Celebration Modal smoothly
+    if (birthdayPopout) {
+      setTimeout(() => {
+        birthdayPopout.classList.add('active');
+      }, 300);
+
+      setTimeout(() => {
+        birthdayPopout.classList.remove('active');
+      }, 5300);
+    }
+
+    // Show Birthday Wish Celebration Modal smoothly after the 5-second pop-out finishes
     setTimeout(() => {
       if (wishModal) {
         wishModal.style.display = 'flex';
         wishModal.classList.remove('hidden');
       }
-    }, 1100);
+    }, 5300);
   }
 
   // Unified Click Interactions:
@@ -117,40 +136,47 @@ document.addEventListener('DOMContentLoaded', () => {
 // ===================================================================
 // PROCEDURAL CELEBRATION CONFETTI
 // ===================================================================
-function launchCelebrationConfetti() {
+function launchCelebrationConfetti(totalDurationMs = 5000) {
   const colors = ['#FF85A1', '#FFD166', '#06D6A0', '#118AB2', '#EF476F', '#E5C392', '#FFFFFF'];
-  const confettiCount = 120;
+  const waveCount = 4;
+  const waveInterval = Math.floor(totalDurationMs * 0.45 / waveCount);
 
-  for (let i = 0; i < confettiCount; i++) {
-    const el = document.createElement('div');
-    el.className = 'confetti-piece';
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    const size = Math.random() * 9 + 6;
-    const isRound = Math.random() > 0.5;
+  function spawnWave(piecesPerWave) {
+    for (let i = 0; i < piecesPerWave; i++) {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const size = Math.random() * 9 + 6;
+      const isRound = Math.random() > 0.5;
 
-    el.style.position = 'fixed';
-    el.style.zIndex = '99999';
-    el.style.left = `${Math.random() * 100}vw`;
-    el.style.top = '-20px';
-    el.style.width = `${size}px`;
-    el.style.height = isRound ? `${size}px` : `${size * 1.6}px`;
-    el.style.backgroundColor = color;
-    el.style.borderRadius = isRound ? '50%' : '2px';
-    el.style.pointerEvents = 'none';
+      el.style.position = 'fixed';
+      el.style.zIndex = '99999';
+      el.style.left = `${Math.random() * 100}vw`;
+      el.style.top = '-20px';
+      el.style.width = `${size}px`;
+      el.style.height = isRound ? `${size}px` : `${size * 1.6}px`;
+      el.style.backgroundColor = color;
+      el.style.borderRadius = isRound ? '50%' : '2px';
+      el.style.pointerEvents = 'none';
 
-    document.body.appendChild(el);
+      document.body.appendChild(el);
 
-    const duration = Math.random() * 3000 + 2500;
-    const rotation = Math.random() * 720;
-    const drift = (Math.random() - 0.5) * 200;
+      const fallDuration = Math.random() * 1600 + 2400;
+      const rotation = Math.random() * 720;
+      const drift = (Math.random() - 0.5) * 200;
 
-    el.animate([
-      { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
-      { transform: `translate(${drift}px, ${window.innerHeight + 50}px) rotate(${rotation}deg)`, opacity: 0 }
-    ], {
-      duration: duration,
-      easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
-    }).onfinish = () => el.remove();
+      el.animate([
+        { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
+        { transform: `translate(${drift}px, ${window.innerHeight + 50}px) rotate(${rotation}deg)`, opacity: 0 }
+      ], {
+        duration: fallDuration,
+        easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
+      }).onfinish = () => el.remove();
+    }
+  }
+
+  for (let w = 0; w < waveCount; w++) {
+    setTimeout(() => spawnWave(55), w * waveInterval);
   }
 }
 
